@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarot Estrella de Alba</title>
+    <style>
+        /* Importar fuentes de Google */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Lato:wght@300;400&display=swap');
+
+        /* Variables de Color y Estilos Base */
+        :root {
+            --azul-medianoche: #0B0C22;
+            --dorado-alquimico: #D4AF37;
+            --blanco-luna: #F0F0F0;
+            --magenta-mistico: #9E2A82;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--azul-medianoche);
+            color: var(--blanco-luna);
+            font-family: 'Lato', sans-serif;
+            margin: 0;
+            padding: 0;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        /* Tipografía */
+        h1, h2, h3 {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--dorado-alquimico);
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-family: 'Lato', sans-serif;
+            color: var(--blanco-luna);
+            font-size: 1.5rem;
+            text-align: center;
+            margin-top: -10px;
+            font-weight: 300;
+        }
+        
+        /* Contenedores y Secciones */
+        .section {
+            padding: 60px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        /* Hero Section (Sección 1) */
+        #hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        #hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0;
+        }
+        #hero .subtitle {
+            margin-bottom: 20px;
+        }
+        #hero p {
+            max-width: 600px;
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        /* Botones */
+        .cta-button {
+            display: inline-block;
+            background-color: var(--dorado-alquimico);
+            color: var(--azul-medianoche);
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-size: 1rem;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Mi Camino (Sección 2) */
+        #mi-camino {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        #mi-camino .text-content {
+            flex: 1;
+        }
+        #mi-camino .photo {
+            flex-basis: 300px;
+            height: 300px;
+            background-color: #ccc; /* Placeholder for photo */
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border: 3px solid var(--dorado-alquimico);
+        }
+
+        #mi-camino h2 {
+            text-align: left;
+        }
+
+        /* Lecturas (Sección 3) */
+        #lecturas h2, #lecturas .subtitle {
+            text-align: center;
+        }
+        .lecturas-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+            justify-content: center;
+        }
+        .lectura-bloque {
+            background-color: rgba(240, 240, 240, 0.05);
+            border: 1px solid var(--dorado-alquimico);
+            padding: 30px;
+            border-radius: 10px;
+            flex: 1;
+            max-width: 400px;
+        }
+        .lectura-bloque h3 {
+            margin-top: 0;
+            text-align: left;
+            font-size: 1.5rem;
+        }
+        .lectura-bloque .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--dorado-alquimico);
+            display: block;
+            margin-top: 15px;
+        }
+        .info-adicional {
+            text-align: center;
+            margin-top: 40px;
+            background-color: rgba(240, 240, 240, 0.05);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        /* FAQ (Sección 4) */
+        .faq-item {
+            border-bottom: 1px solid rgba(240, 240, 240, 0.2);
+            padding: 15px 0;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        .faq-question {
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .faq-question::after {
+            content: '+';
+            font-size: 2rem;
+            color: var(--magenta-mistico);
+            transition: transform 0.3s ease;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            padding-left: 10px;
+        }
+        details[open] .faq-question::after {
+            transform: rotate(45deg);
+        }
+        details[open] .faq-answer {
+            padding-top: 15px;
+            max-height: 1000px;
+        }
+        details summary {
+            list-style: none; /* Oculta el marcador por defecto */
+        }
+        details summary::-webkit-details-marker {
+            display: none; /* Oculta el marcador en Chrome */
+        }
+
+
+        /* Contacto (Sección 5) */
+        #contacto {
+            text-align: center;
+        }
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .subtitle { font-size: 1.2rem; }
+
+            #mi-camino {
+                flex-direction: column;
+            }
+            #mi-camino .photo {
+                width: 200px;
+                height: 200px;
+                margin-bottom: 20px;
+            }
+            #mi-camino h2 {
+                text-align: center;
+            }
+
+            .lecturas-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sección 1: Hero -->
+    <section id="hero" class="section">
+        <h1>Tarot Estrella de Alba</h1>
+        <p class="subtitle">Iluminando tu presente, revelando tu camino.</p>
+        <p>
+            Bienvenido/a. Aquí encontrarás un espacio de claridad y guía. A través del Tarot de Marsella y las cartas Lenormand, te ofrezco una brújula para que navegues tus dudas, encuentres respuestas y tomes las riendas de tu destino.
+        </p>
+        <a href="#lecturas" class="cta-button">Descubrir mis Lecturas</a>
+    </section>
+
+    <!-- Sección 2: Mi Camino -->
+    <section id="mi-camino" class="section">
+        <div class="photo">
+            <img src="foto_lourdes.jpg" alt="Lourdes" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="text-content">
+            <h2>Hola, soy Lourdes, y este es mi viaje.</h2>
+            <p>Mi viaje con las cartas es una historia de reencuentro. A los 17 años, sentí la llamada de una baraja del Tarot de Marsella. Fue una conexión silenciosa, una semilla que guardé en mi alma y que, como un tesoro, conservo hasta hoy.</p>
+            <p>La vida me llevó por otros senderos, hasta que, casi 25 años después, en el umbral de un nuevo comienzo, esa misma baraja reapareció. Ya no era solo una llamada, era un propósito. Decidí entregarme por completo al estudio de su lenguaje simbólico.</p>
+            <p>Me formé en la prestigiosa escuela Mariló Casals y bebí de la sabiduría de maestros como Lola Lenormand y Lumier (Alejandro), mis grandes referentes. Complementé mi camino con la Astrología y la Psicogenealogía, y enriquecí mi visión con las enseñanzas de Marianne Costa.</p>
+            <p>Hoy, mi misión es ser un puente para ti. Mis lecturas no buscan sentenciar un destino, sino revelarte el mapa de tus energías actuales. Son una herramienta de autoconocimiento para que, con poder y conciencia, tomes las riendas de tu vida.</p>
+        </div>
+    </section>
+
+    <!-- Sección 3: Mis Lecturas -->
+    <section id="lecturas" class="section">
+        <h2>Encuentra la Guía que Necesitas</h2>
+        <p class="subtitle">Te ofrezco un espacio íntimo y sin juicios, a través de videollamada o teléfono, para tu total comodidad.</p>
+        
+        <div class="lecturas-container">
+            <div class="lectura-bloque">
+                <h3>Mensaje Directo o duda concreta</h3>
+                <p>Ideal para esa duda concreta que necesita una respuesta clara y rápida para seguir adelante.</p>
+                <p><strong>Entrega:</strong> Respuesta a una pregunta específica (vía WhatsApp).</p>
+                <span class="price">15€</span>
+            </div>
+            <div class="lectura-bloque">
+                <h3>Lectura Evolutiva</h3>
+                <p>Exploramos en profundidad tu situación actual. Desvelamos bloqueos, identificamos oportunidades y trazamos los próximos pasos a dar para tu mayor bien.</p>
+                <p><strong>Duración:</strong> 30 minutos.</p>
+                <span class="price">25€</span>
+            </div>
+        </div>
+
+        <div class="info-adicional">
+            <h3>Metodologías y Herramientas</h3>
+            <p><strong>Tarot de Marsella:</strong> A través de tiradas clásicas (de 3x3 cartas, los 22 Arcanos Mayores, Sí/No), exploramos la energía arquetípica y profunda de tu consulta.</p>
+            <p><strong>Oráculo Lenormand:</strong> Con el Gran Tableau, la tirada de 3x3 cartas o el Sí/No, obtenemos respuestas predictivas, claras y sorprendentemente precisas sobre situaciones cotidianas.</p>
+            <p><strong>Horario de Consultas:</strong> Lunes a Viernes de 9:00 a 10:00 y de 21:00 a 00:00.</p>
+            <p><strong>Forma de Pago:</strong> Bizum.</p>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="https://wa.me/34675196098" target="_blank" class="cta-button">Reservar mi Lectura por WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- Sección 4: Preguntas Frecuentes -->
+    <section id="faq" class="section">
+        <h2>Preguntas Frecuentes</h2>
+        <div class="faq-container">
+            <details class="faq-item">
+                <summary class="faq-question">¿Tengo que saber algo de tarot para consultar?</summary>
+                <div class="faq-answer">
+                    <p>No, en absoluto. Mi labor es ser tu traductora. Te guiaré de forma sencilla y cercana para que comprendas cada mensaje de las cartas.</p>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-question">¿El tarot me dirá un futuro que no puedo cambiar?</summary>
+                <div class="faq-answer">
+                    <p>Al contrario. El tarot es un mapa de tus energías presentes y te muestra el camino más probable si todo sigue igual. Mi enfoque es darte ese mapa para que tú, con tu libre albedrío, elijas la mejor ruta. El poder de cambiar siempre es tuyo.</p>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-question">¿Funciona igual una lectura a distancia?</summary>
+                <div class="faq-answer">
+                    <p>La energía y la intuición no conocen de kilómetros. La conexión es igual de potente. Antes de cada sesión, dedico un tiempo a meditar y conectar con tu energía para asegurar que la lectura sea tan precisa y profunda como si estuviéramos frente a frente.</p>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-question">¿Cuál es el proceso después de pagar?</summary>
+                <div class="faq-answer">
+                    <p>Una vez realizado el pago por Bizum, solo tienes que escribirme por WhatsApp +34 675196098 para confirmarlo. Encontraremos juntas el momento perfecto para tu cita dentro del horario disponible y te explicaré los sencillos pasos a seguir.</p>
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <!-- Sección 5: Contacto -->
+    <section id="contacto" class="section">
+        <h2>¿Sientes la llamada?</h2>
+        <p class="subtitle">El primer paso para encontrar respuestas es hacer la pregunta. Estoy aquí para escucharte.</p>
+        <a href="https://wa.me/34675196098" target="_blank" class="cta-button">Escríbeme y Empecemos</a>
+    </section>
+
+    <script>
+        // Script para el acordeón de FAQ
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('toggle', event => {
+                if (item.open) {
+                    document.querySelectorAll('.faq-item[open]').forEach(openItem => {
+                        if (openItem !== item) {
+                            openItem.removeAttribute('open');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
